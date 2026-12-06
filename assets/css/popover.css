@@ -182,6 +182,6 @@
     touch-action: none;
 }
  
-body:has([popover]:popover-open) #click-through-blocker {
+body:has(.popover-window[popover]:popover-open) #click-through-blocker {
     display: block;
 }

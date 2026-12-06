@@ -50,7 +50,7 @@
     if (!blocker) return;
 
     const isAnyPopoverOpen = () => {
-      const popovers = Array.from(document.querySelectorAll('[popover]'));
+      const popovers = Array.from(document.querySelectorAll('.popover-window[popover]'));
       let anyOpen = popovers.some(p => {
         try {
           return p.matches(':popover-open');
@@ -98,7 +98,7 @@
     });
 
     blocker.addEventListener('click', function (e) {
-      document.querySelectorAll('[popover]').forEach(p => {
+      document.querySelectorAll('.popover-window[popover]').forEach(p => {
         const closeBtn = p.querySelector('[popovertargetaction="hide"]');
         if (closeBtn) closeBtn.click();
       });

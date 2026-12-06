@@ -1,10 +1,10 @@
-<details class="menu">
-  <summary class="menu__trigger">Menu&nbsp;</summary>
-  <ul class="menu__dropdown">
+<div class="menu">
+  <button class="menu__trigger" type="button" popovertarget="site-menu" aria-controls="site-menu">Menu</button>
+  <ul class="menu__dropdown" id="site-menu" popover="auto">
     {{ range $.Site.Menus.main }}
       {{ if not .HasChildren }}
         <li><a href="{{ .URL }}">{{ .Name }}</a></li>
       {{ end }}
     {{ end }}
   </ul>
-</details>
+</div>

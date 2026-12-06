@@ -1,0 +1,15 @@
+.banner {
+    color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 10%, var(--background));
+    border: 1px dashed var(--accent);
+    margin-top: 25px;
+    text-align: center;
+    padding: 10px;
+}
+
+.banner h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0;
+}

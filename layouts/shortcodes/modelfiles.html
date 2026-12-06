@@ -42,18 +42,20 @@
 		{{ $labels = merge $labels (dict (index $entry 0) (index $entry 1)) }}
 	{{ end }}
 
+{{ $toggleID := printf "model-download-options-%s-%d" (md5 .Page.RelPermalink) .Ordinal }}
 
-<div class="model-download-wrapper-frame hide-when-no-js">
+<div class="model-download-wrapper-frame">
 	<div class="model-download-wrapper scrollable-element">
+		<input class="download-options-toggle" type="checkbox" id="{{ $toggleID }}" aria-label="Toggle download options">
 		<table class="model-download">
 			<tr class="header-row">
 				<td>
 					<a href="https://www.makeronline.com/en/model/{{ .Get "mkrs" }}" target="_blank" rel="noopener">Get from MakerOnline.com</a>
 				</td>
 				<td class="button-cell">
-					<button class="download-options-switch" onclick="toggleOptions(this)"
-						aria-label="Toggle download options"
-						aria-expanded="false"></button>
+					<label class="download-options-switch" for="{{ $toggleID }}">
+						<span class="visually-hidden">Toggle download options</span>
+					</label>
 				</td>
 			</tr>
 			{{ range $filenameSuffix := $finalSuffixArray }}

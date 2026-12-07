@@ -28,4 +28,24 @@
 				<p>Loading the 3D model..</p>
 			</div>
 		</model-viewer>
+
+	<script>
+		(() => {
+			const modelViewer = document.currentScript.previousElementSibling;
+
+			modelViewer.addEventListener("wheel", (event) => {
+				const fieldOfView = modelViewer.getFieldOfView();
+				const atZoomedOutLimit =
+					event.deltaY > 0 &&
+					fieldOfView >= modelViewer.getMaximumFieldOfView() - 0.01;
+				const atZoomedInLimit =
+					event.deltaY < 0 &&
+					fieldOfView <= modelViewer.getMinimumFieldOfView() + 0.01;
+
+				if (atZoomedOutLimit || atZoomedInLimit) {
+					event.stopImmediatePropagation();
+				}
+			}, { capture: true });
+		})();
+	</script>
 </div>

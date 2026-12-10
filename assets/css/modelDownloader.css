@@ -147,13 +147,17 @@ table.model-download {
     transition: box-shadow 0.3s ease-out;
 }
 
-.download-option td div a button,
+.download-option td div a.download-button,
 .download-options-switch {
     background-position: center;
     background-repeat: no-repeat;
     width: 45px;
     height: 45px;
     border: none;
+}
+
+.download-option td div a.download-button {
+    margin: 0;
 }
 
 .download-options-switch {
@@ -186,5 +190,9 @@ table.model-download {
 }
 
 .button-cell .download-button {
+    background-image: url("../icons/saveIcon.svg");
+}
+
+.button-cell .download-button:hover {
     background-image: url("../icons/saveIcon.svg");
 }

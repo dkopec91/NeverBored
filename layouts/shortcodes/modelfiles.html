@@ -67,7 +67,7 @@
 				</td>
 				<td class="button-cell">
 					<div class="content-wrapper">
-						<a href="{{$baseUrl}}{{$filenameSuffix}}" target="_blank"><button class="download-button"></button></a>
+						<a class="button download-button" href="{{$baseUrl}}{{$filenameSuffix}}" download aria-label="Download {{ index $labels $filenameSuffix | default $filenameSuffix }}"></a>
 					</div>
 				</td>
 			</tr>

@@ -157,6 +157,10 @@ html:has(.popover-window[popover]:popover-open) {
     animation: loadingBackground 2s ease-in-out infinite alternate-reverse;
 }
 
+.loading-container.image-loaded {
+    animation: none;
+}
+
 .popover-content figcaption,
 .popover-button figcaption {
     border-top: 2px solid var(--accent);

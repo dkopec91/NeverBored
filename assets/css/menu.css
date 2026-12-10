@@ -70,7 +70,7 @@
 
 @supports (position-anchor: --menu-trigger) and (top: anchor(bottom)) {
   .menu__dropdown {
-    position: fixed;
+    position: absolute;
     position-anchor: --menu-trigger;
     top: anchor(bottom);
     right: anchor(right);

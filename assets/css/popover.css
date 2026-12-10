@@ -17,45 +17,57 @@
 }
 
 .popover-window {
-    animation: popoverFadeIn 0.5s ease-in-out forwards;
+    --popover-size: min(100dvw, 95dvh);
+    opacity: 0;
+    transition:
+        display 0.25s allow-discrete,
+        overlay 0.25s allow-discrete;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    min-width: calc(var(--popover-size) - 40px);
+    min-height: var(--popover-size);
+    max-width: calc(var(--popover-size) - 40px);
+    max-height: var(--popover-size);
     border: 2px solid var(--accent);
     background: var(--background);
     overflow: hidden;
     padding: 0;
 }
 
-@media (orientation: landscape), (aspect-ratio: 1/1) {
-    .popover-window {
-        min-width: calc(98dvh - 40px);
-        min-height: 98dvh;
-        max-width: calc(98dvh - 40px);
-        max-height: 98dvh;
-    }
-    .popover-image,
-    .loading-container {
-        max-width: 98dvh;
-        max-height: calc(98dvh - 40px);
-    }
+.popover-window:popover-open {
+    animation: popoverFadeIn 0.5s ease-in-out forwards;
 }
 
-@media (orientation: portrait) {
-    .popover-window {
-        min-width: calc(98dvw - 40px);
-        min-height: 98dvw;
-        max-width: calc(98dvw - 40px);
-        max-height: 98dvw;
-    }
-    .popover-image,
-    .loading-container {
-        max-width: 98dvw;
-        max-height: calc(98dvw - 40px);
-    }
+html {
+    scrollbar-gutter: stable both-edges;
+}
+
+html:has(.popover-window[popover]:popover-open) {
+    overflow: hidden;
+}
+
+.popover-image,
+.loading-container {
+    max-width: var(--popover-size);
+    max-height: calc(var(--popover-size) - 40px);
 }
 
 .popover-window::backdrop {
+    opacity: 0;
     background-color: rgba(34, 33, 41, 0.75);
     backdrop-filter: blur(2px);    
-    animation: popoverFadeIn 0.25s ease-in-out forwards;
+    transition: opacity 0.25s ease-in-out;
+}
+
+.popover-window:popover-open::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .popover-window:popover-open::backdrop {
+        opacity: 0;
+    }
 }
 
 .popover-title-bar {
